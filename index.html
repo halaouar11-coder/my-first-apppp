@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إلى وئام 💖 — رسالة وموسيقى</title>
+  <style>
+    :root{
+      --bg1:#ff9a9e; --bg2:#fad0c4; --glass:rgba(255,255,255,.12); --text:#fff; --accent:#ff4f7a; --accent-2:#ff2e63;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, "Noto Sans Arabic", sans-serif;
+      color:var(--text); text-align:center; overflow:hidden;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+    h1{margin:24px 8px 8px; font-size:clamp(28px,4vw,44px); text-shadow: 2px 2px 10px rgba(0,0,0,.25)}
+    .sub{opacity:.9; margin-bottom:10px}
+
+    .container{max-width:880px; margin:0 auto; padding:12px; position:relative; z-index:2}
+
+    .card{
+      background: var(--glass); backdrop-filter: blur(10px);
+      border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    .message-box{ margin:16px auto; max-width:740px; line-height:1.9; font-size:clamp(16px,2.2vw,20px)}
+
+    .btn{ border:none; padding:12px 20px; border-radius: 999px; color:#fff; background:var(--accent);
+      cursor:pointer; font-size:16px; transition:.25s transform, .25s background; box-shadow:0 8px 20px rgba(255,79,122,.35)}
+    .btn:hover{ transform: translateY(-1px); background:var(--accent-2)}
+    .btn.secondary{ background: rgba(255,255,255,.15); box-shadow:none }
+
+    .controls{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center; margin-top:8px }
+    .ctrl{ background:rgba(255,255,255,.15); border:none; width:44px; height:44px; border-radius:50%; color:#fff;
+      display:grid; place-items:center; cursor:pointer; transition:.25s transform, .25s background }
+    .ctrl:hover{ transform:translateY(-1px); background:rgba(255,255,255,.25) }
+
+    .track-title{ margin-top:8px; font-size:14px; opacity:.95 }
+
+    .range{ -webkit-appearance:none; appearance:none; height:6px; border-radius:999px; background:rgba(255,255,255,.25); outline:none; width:200px }
+    .range::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:16px; height:16px; border-radius:50%; background:#fff; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.25) }
+    .range::-moz-range-thumb{ width:16px; height:16px; border-radius:50%; background:#fff; cursor:pointer }
+
+    /* قلوب متحركة */
+    .heart{ position:absolute; width:18px; height:18px; background: #ff3b6a; transform: rotate(45deg); opacity:.9; animation: float 6s linear infinite }
+    .heart:before, .heart:after{ content:""; position:absolute; width:18px; height:18px; background:#ff3b6a; border-radius:50% }
+    .heart:before{ top:-9px; left:0 }
+    .heart:after{ left:-9px; top:0 }
+    @keyframes float{ 0%{ transform: translateY(100vh) scale(.6) rotate(45deg); opacity:.95 } 100%{ transform: translateY(-15vh) scale(1.1) rotate(45deg); opacity:0 } }
+
+    /* شريط تقدم الموسيقى */
+    .progress-wrap{ display:flex; align-items:center; gap:10px; justify-content:center; margin-top:8px; font-variant-numeric:tabular-nums }
+    .progress{ width:min(520px,80vw); height:8px; background:rgba(255,255,255,.2); border-radius:999px; position:relative; cursor:pointer }
+    .progress > span{ position:absolute; left:0; top:0; height:100%; background:#fff; border-radius:999px; width:0% }
+
+    /* مُصغّر مُحلّل صوتي (رسوم أعمدة وهمية) */
+    .viz{ height:40px; display:flex; gap:6px; align-items:flex-end; justify-content:center; margin:10px 0 2px }
+    .bar{ width:6px; background:rgba(255,255,255,.8); border-radius:4px; height:10px; animation: bounce 1s ease-in-out infinite }
+    .bar:nth-child(2){ animation-delay:.1s } .bar:nth-child(3){ animation-delay:.2s } .bar:nth-child(4){ animation-delay:.3s }
+    .bar:nth-child(5){ animation-delay:.4s } .bar:nth-child(6){ animation-delay:.5s } .bar:nth-child(7){ animation-delay:.6s }
+    @keyframes bounce{ 0%,100%{ height:8px } 50%{ height:38px } }
+
+    /* شاشة بدء للتوافق مع سياسات التشغيل التلقائي */
+    .gate{ position:fixed; inset:0; background: radial-gradient(1200px 1200px at 50% 20%, rgba(255,255,255,.2), transparent), linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:grid; place-items:center; z-index:5 }
+    .gate .inner{ text-align:center }
+    .gate h2{ margin:0 0 10px; text-shadow: 2px 2px 10px rgba(0,0,0,.25) }
+    .gate p{ opacity:.95; margin:0 0 16px }
+
+    /* شريط تنبيه صغير */
+    .toast{ position:fixed; bottom:14px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.35); color:#fff; padding:10px 14px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:.3s opacity; z-index:6 }
+    .toast.show{ opacity:1 }
+  </style>
+</head>
+<body>
+  <div class="gate" id="gate">
+    <div class="inner">
+      <h2>🎧 مستعدة يا وئام؟</h2>
+      <p>اضغطي لبدء الموسيقى ورؤية الرسالة الجميلة 💖</p>
+      <button class="btn" id="startBtn">ابدئي الآن</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>💖 إلى وئام 💖</h1>
+    <div class="sub">رسائل من القلب مع موسيقى هادئة</div>
+
+    <div class="card">
+      <div class="message-box" id="message">
+        أهلاً وئام 🌹، هذه الصفحة كلها مخصصة لك. أردت أن أقول لك شيئاً من القلب؛ كل لحظة معك سعادة، وكل كلمة منك تضيء يومي.
+      </div>
+      <div class="controls">
+        <button class="btn" id="nextMsg">رسالة جديدة 💌</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="viz" aria-hidden="true">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+      <div class="controls" aria-label="مشغل الموسيقى">
+        <button class="ctrl" id="prev" title="السابق">⏮️</button>
+        <button class="ctrl" id="play" title="تشغيل/إيقاف">▶️</button>
+        <button class="ctrl" id="next" title="التالي">⏭️</button>
+        <input id="volume" class="range" type="range" min="0" max="1" step="0.01" value="0.8" title="مستوى الصوت" />
+        <button class="ctrl" id="mute" title="كتم">🔇</button>
+      </div>
+      <div class="progress-wrap">
+        <span id="current">0:00</span>
+        <div class="progress" id="progress" aria-label="شريط التقدم"><span id="progressFill"></span></div>
+        <span id="duration">0:00</span>
+      </div>
+      <div class="track-title" id="trackTitle">—</div>
+    </div>
+  </div>
+
+  <!-- عناصر الصوت -->
+  <audio id="player" preload="auto"></audio>
+
+  <div class="toast" id="toast">تم التشغيل ✅</div>
+
+  <script>
+    // رسائل جميلة لوئام
+    const messages = [
+      "وئام، أنتِ أجمل صدفة في حياتي، كأنك هدية من السماء. 🌸",
+      "ابتسامتك تُطفئ كل تعب وتمنحني طاقة لا تنتهي. 😍",
+      "معكِ يصبح أي مكان جنة، وأي وقت أجمل. ⏳❤️",
+      "وجودك يجعل العالم أطيب وألطف وأكثر معنى. 🌍💖",
+      "لستِ مجرد صديقة… أنتِ نبضٌ داخل قلبي. 💓",
+      "كل يوم معك هو أفضل يوم مرّ بي. ✨",
+      "لو كان بوسعي لكتبت اسمك على ضوء القمر. 🌙"
+    ];
+    let msgIndex = 0;
+    document.getElementById('nextMsg').addEventListener('click',()=>{
+      msgIndex = (msgIndex + 1) % messages.length;
+      document.getElementById('message').textContent = messages[msgIndex];
+      toast('💌 رسالة جديدة');
+    });
+
+    // قلوب متحركة
+    function createHeart(){
+      const h = document.createElement('div'); h.className='heart';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.animationDuration = (4+Math.random()*3)+'s';
+      h.style.opacity = .7 + Math.random()*.3;
+      document.body.appendChild(h);
+      setTimeout(()=> h.remove(), 7000);
+    }
+    setInterval(createHeart, 600);
+
+    // قائمة تشغيل — ضع روابطك الصوتية هنا (mp3/ogg)
+    // يمكن رفع الملفات ووضع روابط مباشرة أو استعمال مسارات محلية إن فتحت الملف من خادم محلي.
+    const playlist = [
+      {title:'Moonlight Notes — Piano', src:'music1.mp3'},
+      {title:'Soft Rain — Lofi', src:'music2.mp3'},
+      {title:'Warm Hearts — Guitar', src:'music3.mp3'}
+    ];
+
+    const player = document.getElementById('player');
+    const playBtn = document.getElementById('play');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const muteBtn = document.getElementById('mute');
+    const vol = document.getElementById('volume');
+    const progress = document.getElementById('progress');
+    const progressFill = document.getElementById('progressFill');
+    const cur = document.getElementById('current');
+    const dur = document.getElementById('duration');
+    const title = document.getElementById('trackTitle');
+    const gate = document.getElementById('gate');
+    const startBtn = document.getElementById('startBtn');
+
+    let trackIndex = 0;
+
+    function loadTrack(i){
+      trackIndex = (i + playlist.length) % playlist.length;
+      const t = playlist[trackIndex];
+      player.src = t.src; title.textContent = '🎵 الآن: ' + t.title;
+      player.load();
+    }
+
+    function play(){ player.play().then(()=>{ playBtn.textContent='⏸️'; }).catch(()=>{}); }
+    function pause(){ player.pause(); playBtn.textContent='▶️'; }
+
+    function toggle(){ player.paused ? play() : pause(); }
+
+    function fmtTime(sec){ if(isNaN(sec)) return '0:00'; const m = Math.floor(sec/60); const s = Math.floor(sec%60); return m+":"+(s<10?'0':'')+s }
+
+    playBtn.addEventListener('click', toggle);
+    prevBtn.addEventListener('click', ()=>{ loadTrack(trackIndex-1); play(); toast('⏮️ السابق'); });
+    nextBtn.addEventListener('click', ()=>{ loadTrack(trackIndex+1); play(); toast('⏭️ التالي'); });
+    muteBtn.addEventListener('click', ()=>{ player.muted = !player.muted; muteBtn.textContent = player.muted ? '🔈' : '🔇'; });
+    vol.addEventListener('input', ()=>{ player.volume = +vol.value; if(player.volume>0) player.muted=false; });
+
+    player.addEventListener('timeupdate', ()=>{
+      cur.textContent = fmtTime(player.currentTime);
+      if(player.duration){
+        progressFill.style.width = (player.currentTime/player.duration*100)+'%';
+      }
+    });
+    player.addEventListener('loadedmetadata', ()=>{ dur.textContent = fmtTime(player.duration); });
+    player.addEventListener('ended', ()=>{ loadTrack(trackIndex+1); play(); });
+
+    progress.addEventListener('click', (e)=>{
+      const rect = progress.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left)/rect.width;
+      if(player.duration){ player.currentTime = player.duration * ratio; }
+    });
+
+    // بدء التشغيل بعد تفاعل المستخدم (مطلوب في أغلب المتصفحات)
+    startBtn.addEventListener('click', ()=>{
+      loadTrack(trackIndex);
+      player.volume = +vol.value;
+      play();
+      gate.style.display='none';
+      toast('تشغيل الموسيقى ✨');
+    });
+
+    // توست بسيط
+    const toastEl = document.getElementById('toast');
+    let toastTimer; function toast(t){ clearTimeout(toastTimer); toastEl.textContent=t; toastEl.classList.add('show'); toastTimer=setTimeout(()=>toastEl.classList.remove('show'), 1200); }
+  </script>
+</body>
+</html>
